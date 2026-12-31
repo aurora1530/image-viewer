@@ -18,7 +18,7 @@
     "desktop:smoke": "node scripts/desktop-smoke.mjs",
     "test": "vitest run --configLoader runner",
     "test:release": "node --test scripts/prepare-release.test.mjs",
-    "test:desktop-build": "node --test scripts/desktop-output.test.mjs",
+    "test:desktop-build": "node --test scripts/desktop-output.test.mjs scripts/after-pack.test.mjs",
     "test:type-policy": "node --test scripts/type-safety.test.mjs",
     "test:typecheck": "tsc --project tsconfig.tests.json",
     "test:coverage": "vitest run --configLoader runner --coverage",
@@ -69,6 +69,7 @@
       "package.json"
     ],
     "asar": true,
+    "afterPack": "./scripts/after-pack.mjs",
     "publish": {
       "provider": "github",
       "owner": "aurora1530",
